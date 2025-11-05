@@ -1,0 +1,342 @@
+/*
+==========================================================================
+O CSS(Cascading Style Sheets) serve para definir o estilo visual do HTML.
+Ele trabalha com três partes principais:
+    -SELETOR: o que será estilizado(ex: body, h1, .classe, #id)
+    -PROPRIEDADE: o que será alterado (ex: color, front-size)
+    -VALOR: o novo estilo (ex: blue, 20px)
+==========================================================================
+*/ 
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Story+Script&display=swap');
+
+/* 
+O seletor universal (*) aplica o estilo a TODOS os elementos da página.
+Aqui usamos para remover as margens.
+*/
+
+*
+{
+    margin:0;
+    padding: 0;
+    /* respeita a demilitação da caixa, os campos ficam do mesmo tamanho*/
+    box-sizing: border-box;
+}
+
+/*
+O Seletor body representa o corpo da página.
+As propriedades definem a aparencia geral do site
+*/
+
+body
+{
+    /* Tipo de fonte do site */
+    font-family:  "DynaPuff", system-ui;
+    /* Cor de fundo */
+    background-color: #0a192f;
+    /* Cor da fonte */
+    color: #e2e8f0;
+    /* Altura das linhas */
+    line-height: 1.6;
+    
+}
+
+/* Personalizar seleção do texto */
+::selection
+{
+    background-color:  #00e5ff;
+    color: #000;
+
+}
+
+/* 
+==========================================================================
+TITULOS, TEXTOS E LINKS
+==========================================================================
+*/
+
+/* 
+Seletores de tags (h1, h2, h3) estilizam os titulos
+*/
+
+h1
+{
+    /* Espaçamento inferior */
+    margin-bottom: 10px;
+    /* Altura da linha */
+    line-height: 1.25;
+    /* Tamanho da fonte */
+    font-size: 2.4rem;
+    /* Cor da fonte */
+    color: #00e5ff;
+    /* Brilho de sombra */
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+h2
+{
+    margin-bottom: 10px;
+    line-height: 1.25;
+    font-size: 1.8rem;
+    color: #8b5cf6;
+}
+
+p
+{
+    margin-bottom: 14px;
+    color: #94a3b8;
+}
+
+a
+{
+    color: #00e5ff;
+    /* Decoração do meu texto --> o *none* tira o sublinhado */
+    text-decoration: none;
+    /* Crir uma transição ao passar o mouse */
+    transition: color 0.2s;   
+}
+
+/* O estado: *hover* é acionado quando o usuário passa o mouse */
+a:hover
+{
+    color: #02adf6;
+}
+
+/* 
+================================================================
+CABEÇALHO E MENU DE NAVEGAÇÃO
+================================================================
+*/
+
+header
+{
+    /* O linear-gradient cria um efeito degradê, passamos o angulo (ex: 90deg) e depois as cores com as porcentagem que elas vão ocupar (ex *#111827 0%* *#1e1b4b 100%*) */
+    background-color:  linear-gradient(90deg, #111827 0% #1e1b4b 100%);
+    /* O espaçamento dentro do header  */
+    padding: 40px 20px;
+    /* Alinhamento do texto */
+    text-align: center;
+    /* Cria uma sombra */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+}
+
+nav
+{
+    background-color: #0f172a;
+    /* Borda superior --> 1px (espessura), solid ( o tipo de borda) cor */
+    border-top: 1px solid #1e293b;
+    /* Borda inferior --> 1px (espessura), solid ( o tipo de borda) cor */
+    border-bottom: 1px solid #1e293b;
+    /* A position define a posição que o elemento vai ser exibido, nesse caso o stiky deixa o meno fixo no topo. tornar o menu fixo ao rolar a página */
+    position: sticky;
+    top: 0;
+}
+
+ /* Alterando a lista que dentro do nav */
+nav ul
+{
+    /* vai deixar os links lado a lado. remover marcadores de lista */
+    display: flex;
+    /* alinhamento horizontal */
+    justify-content: space-between;
+    /* remover marcadores de lista */
+    list-style: none;
+    padding: 10px;
+}
+/* Alterando os links dentro do nav */
+nav a{
+    /* cor dos links do menu de navegação */
+    color: #e2e8f0;
+    /* espaçamento interno dos links */
+    padding: 6px 14px;
+    /* Para deixar as bordas (os cantos) arredondados, usamos *border-radius* */
+    border-radius: 50px;
+   
+}
+
+nav a:hover
+{
+    /* cor dos links do menu de navegação ao passar o mouse */
+   background-color: #00e5ff;
+   color: #000;
+}
+
+/* 
+==========================================================================
+ESTRUTURA PRINCIPAL E SEÇÕES
+==========================================================================
+*/
+
+main
+{
+    /*  Definindo a largura máxima do conteudo */
+    max-width: 950px;
+    /* Da espaçamento de dentro para fora */
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* 
+Cada <section> funcionando como um card visual
+*/
+
+main > section
+{
+    background-color: #111827;
+    border: 1px solid #1e293b;
+    /* Arredonda as bordas da section */
+    border-radius: 14px;
+    /* cria uma sombra  */
+    box-shadow: 0 0 20px (rgba(0, 229, 255, 0.08));
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* 
+=================================================== 
+IMAGENS
+===================================================
+*/
+img
+{
+    /* 100 IMPEDE DE SERR MAIOR QUE O CARD */
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border-radius: 1px solid #1e293b;
+    margin-bottom: 14px;
+}
+
+/* 
+=================================================== 
+FORMULARIO
+===================================================
+*/
+
+form
+{
+    /* espaça todos os campos verticalmente */
+    display: grid;
+    /* O *gap* quantidade de espaçamento desejada entres os cards */
+    gap: 12px;
+}
+
+
+label
+{
+    /*  deixat o label/texto/legenda do formulario  em negrito  */
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+/* Para fazer a mesma configuração em setores diferentes usamos * , * */
+input, textarea
+{
+    /* Largura das caixas, 50% tamanho que ira ocupar na caixa */
+    width: 50%;
+    /* primeiro numero 10px e altura e o segundo numero 12px e a largura */
+    padding: 10px 12px;
+    background-color: #0f172a;
+    /* Configuração das bordas */
+    border: 1.5px solid #1e293b;
+    /* configuração dos cantos da borda */
+    border-radius: 10px;
+    color: #e2e8f0;
+}
+
+/* quando a caixa do formulario estiver selecionada/focus*/
+input:focus, textarea:focus
+{
+    border-color: #00e5ff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    /* Tira a linha branca de quando esta selecionado*/
+    outline: none;
+}
+
+button
+{
+    /* Para fazer degrader usamos * linear-gradient * colocamos o graú em *90deg* */
+    background: linear-gradient(90deg, #8b5cf6, #00e5ff);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    /* Mudar curso do mouse */
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba0(0, 229, 255, 0.3);
+    width: 50%;
+}
+
+/* estilização especifica da resposta oa usuario ao enviar o formulario */
+#resposta
+{
+    color: #8761f7;
+    text-shadow: 0 0 10px #8761f7;
+}
+
+/* 
+=================================================== 
+TABELA
+===================================================
+*/
+
+table
+{
+    width: 100%;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background-color: #0f172a;
+    /* o border collapse une as bordas da tabela */
+    border-collapse: collapse;
+}
+
+/* Estilizar o titulo da tabela*/
+/* 1 rem e = a 16px */
+
+caption
+{
+    color: #00e5ff;
+    text-shadow: 0 0 6px #00e5ff;
+    font-weight: bold;
+    padding: 14px;
+    font-size: 1.4rem;
+}
+
+/* Estilizando a cabeça da tabela e suas celulas */
+
+thead th
+{
+    background-color: #1e1b4b;
+    color: #e2e8f0;
+    text-align: left;
+    /* tamanho do espaçamento 10px direita  esquerda / 12px cima e baixo */
+    padding: 10px 14px;
+    border-bottom: 1px solid #1e293b;
+}
+
+tbody td
+{
+    padding: 10px 14px;
+    color: #94a3b8;
+    border-bottom: 1px solid #1e293b;
+    
+    /* usar border: none para ficar sem borda */
+}
+
+/* 
+=================================================== 
+RODAPÉ
+===================================================
+*/
+
+footer
+{
+    text-align: center;
+    padding: 24px;
+    /* Posso colocar o que quiser na parte de trás */
+    background: #0f172a;
+    color: #94a3b8;
+    border-top: 1px solid #1e293b;
+    font-size: 0.9rem;
+}

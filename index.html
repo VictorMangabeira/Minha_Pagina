@@ -1,0 +1,62 @@
+<!DOCTYPE html> <!-- aqui definimos o tipo de documento -->
+<html lang="pt-BR"> <!--a tag head é utilizada para configurar a nossa pagina -->
+<head> <!--esta tag serve para dizer quais tipo de caracteres vamos utilizar no site (utf-8)-->
+    <meta charset="UTF-8">
+    <!--aqui configuramos a escala (tipos de tela) em que site vai ser exibido-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--titulo da pagina, exibido na guia do site-->
+    <title>Quem sou eu</title>
+</head>
+<!--a tah body é usada para trazer as infomações que vão aparecer dentro do site-->
+<body>
+    <!-- cabeçalho -->
+    <header>
+        <!-- as tags de h são para titulos e elas definem a importancia, o peso, daquele titulo dentro da página, eles variam de h1 a h6, onde h1 é o mais importante e o h6 é o menos importante -->
+        <h1>Quem sou eu</h1>
+        <!-- a tag <p></p> serve para criar um paragrafo dentro da pagina-->
+        <p>Uma página simples para me  apresentar ao mundo!</p>
+    </header>
+    <!-- corpo -->
+    <main>
+        <!-- as sectio´s criam sessões, partição, dentro do site-->
+        <section>
+            <h2>Sobre mim</h2>
+            <!-- a tag de img serve para adicionar imagens ao nosso site, ela vem com duas propriedades: 
+               src ==> serve para mostrar o caminho da imagem
+               alt ==> é para descrição desta imagem 
+               width ==> ajusta a largura da imagens-->
+               
+            <img src="https://miro.medium.com/v2/resize:fit:1024/1*mUWOgpBgaeNg65nyJuVzCA.jpeg" 
+            alt="Desenho de um homem de costa programando"
+            width="350">
+            
+            <p>
+                <!-- a tag strong serve para destacar uma palava -->
+                 <!-- a tag br serve para quebrar linha-->
+                  Olá! Eu sou <strong>Victor</strong> e adoro aprender sobre tecnologia. <br/>
+                   Acredito que programar é uma forma de contar histórias e resolver problemas do mundo real. <br/>
+                    Nesta página, você vai conhecer um pouco mais sobre mim.
+            </p>
+        </section>
+        <section>
+            <h2>Interesses</h2>
+            <p>Algumas coisas que me fazem brilhar os olhos</p>
+            <!-- Para criar uma lista podemos usar as seguintes tags:
+              ul ==> para lista sem ordem
+              ol ==> lista ordenadas
+            Cada item de uma lista precisa vir dentro de uma tag  li-->
+            <ul>
+                <li>Programação</li>
+                <li>Arduino</li>
+                <li>Fluxograma</li>
+                <li>Projetos reais</li>
+                <li>Projetos de baixo custo usando automação</li>
+            </ul>
+        </section>
+    </main>
+    <!-- rodapé -->
+    <footer>
+        <p>Site desenvolvido pela turma de IOT01</p>
+    </footer>
+</body>
+</html>

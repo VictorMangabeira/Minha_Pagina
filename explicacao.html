@@ -1,0 +1,247 @@
+<!DOCTYPE html> <!-- aqui definimos o tipo de documento-->
+<html lang="pt-br">
+    <!-- a tag *head* é utilizada para configurar a nossa página-->
+     <head>
+        <!-- esta tag serve para dizer quais tipo de caracteres vamos utilizar no site (utf-8) -->
+        <meta chartset="utf-8"/>
+        <!-- aqui configuramos a escala (tipos de telas) em que o site vai ser exibido -->
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        
+         <!-- Vincular/linkar o arquivo de css a nossa página-->
+         <link rel="stylesheet" href="./style.css">
+
+         <!-- Titulo da pagina, exibido na guia do site-->
+         <title>Quem sou eu</title>
+
+     </head>
+     <!-- a tag *body* é usada para trazer as informções que vão aparecer dentro do site -->
+      <body>
+        <!-- cabeçalho -->
+        <header>
+            <!-- as tags de h são para titulos e elas definem a importância, o peso,
+             o peso, daquele titulo dentro da página, eles variam de *h1 a h6*, onde
+             h1 é o mais importante e o h6 é o menos importante -->
+            <h1>Quem sou eu</h1>
+            <!-- A tag <p></p> serve para criar um paragrafo dentro da página -->
+            <p>Uma página simples para me apresentar ao mundo</p>
+            <!-- 
+            <h2>titulo com h2</h2>
+            <h3>titulo com h3</h3>
+            <h4>titulo com h4</h4>
+            <h5>titulo com h5</h5>
+            <h6>titulo com h6</h6> 
+            -->
+        </header>
+        <!-- "nav" cria a navegação da pagina -->
+        <!-- Navegação -->
+        <nav>
+            <ul>
+                <!-- O "a href="#sobre" cria um link de referencia para direcionar a um ponto especifico da pagina -->
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#interesses">Interesses</a></li>
+                <li><a href="#objetivos">Objetivos</a></li>
+                <li><a href="#contatos">Contatos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#redes">Redes Sociais</a></li>
+            </ul>
+        </nav>
+        <!-- corpo -->
+        <main>
+            <!-- as section's criam sessões, partição, dentro do site -->
+             <!-- Junto do section adicionamos o "id="sobre" que tras o "a href="#sobre" para esse ponto -->
+            <section id="sobre">
+                <h2>Sobre min</h2>
+                <!-- a tag de img serve para adicionar imagens ao nosso site ela vem com duas propriedades
+                 src ==> serve para mostrar o caminho da imagem
+                 alt ==> é a descrição desta imagem
+                 width ==> ajusta a largura da imagem -->
+                <img src="https://cdn.pixabay.com/photo/2024/04/09/03/04/ai-generated-8684869_640.jpg"
+                alt="Homen programando em um escritorio" width="350">
+                <p>
+                    <!-- a tag strong serve para destacar uma palavra -->
+                     <!-- a tag br serve para quebrar linha -->
+                      Olá! Eu sou <strong>Victor Mangabeira</strong>  e adoro aprender sobre tecnologia.<br/>
+                      Acredito que programar é uma forma de contar histórias e resolver problemas do mundo real. <br/>
+                      Nesta página, você vai conhecer um pouco mais sobre min.
+                </p>
+            </section>
+            <section id="interesses">
+                   <h2>Interesses</h2>
+                   <p>Algumas coisas que me fazem brilhar os olhos:</p>
+                    <!-- Para criar listas podemos usar as seguintes tags:
+                    ul ==> listas sem ordem -->
+                    <!-- ol ==> listas ordenadas cada item de uma lista precisa vir dentro de uma li -->
+                    
+                    <ul>
+                    <li>Programação de JS</li>
+                    <li>Arduino</li>
+                    <li>Fluxograma</li>
+                    <li>Projetos reais</li>
+                    <li>Projetos de baixo custo usando automação</li>
+                    </ul>
+                    
+            </section>
+            <section id="objetivos">
+                <h2>Objetivos</h2>
+                <p>Metas para os próximos meses:</p>
+                <ol>
+                    <li>Aprender a desenvolver sites usando HTML, CSS, e JS</li>
+                    <li>Aprender automação usando ESP32</li>
+                    <li>Aprender redes com cabeamento estruturado</li>
+                </ol>
+            </section>
+            <section id="contatos">
+                <h2>Contatos</h2>
+                <p>Preencha o formulário para falar comigo:</p>
+
+                <!-- 
+                    A tag <from> cria um formulário que pode ser usado para colocar informações dp usuário.
+                    O atributo "action" define para onde os dados serão enviados, como aina não temos isso definido deixamos como "#"
+                    O atributo "method" define como so dados serão enviados, o "post" é o mais comum e significa que esses dados vão ser salvos em algum local  *method="post"*
+                    O * onsubmit * mais a função que criamos no JS + o (event)
+                -->
+                <form id="form" onsubmit="enviarFormulario(event);">
+
+                <!-- 
+                    A tag <label> serve para descrever o campo, ou seja, cria uma legenda
+                    O atríbuto "for" deve sempre ter o mesmo valor que o "id" do campo que ela descreve
+                    Isso faz com que a acessibilidade fique melhor, porque ao clicar no texto, o campo de digitação é selecionado
+                 -->
+                <label for="nome">Nome: </label>
+                
+                
+                <!-- 
+                   A tag <input> cria um campo de entrada, uma caixa para o usário digitar algo.
+                   O "type" serve para indicar qual o tipo de valor que o campo vai receber.
+                   O "name" é o nome da informção que vai ser enviada no formulário
+                   O "id" é o identificador UNICO usado para vincular o campo com o <label> 
+                   O "required" faz com que o campo seja obrigatório para o envio. Sempre no "input"
+                   O *type="email"* verifica se o email digitaddo tem o * @ *
+                -->
+                <input type="text" name="nome" id="nome">
+                
+
+                <label for="email" >E-mail</label>
+                
+                <input type="email"  name="email" id="email" required>
+                
+                
+                <label for="mensagem"> Mensagem:</label>
+                
+
+                <!-- 
+                     A tag <textarea> cria uma área de texto maior,
+                     permitindo que o usuário digite mensagens longas (como observações ou comentários).
+                     Diferente do <input type="text">, que aceita apenas uma linha,
+                     o <textarea> aceita várias linhas de texto.
+                -->
+                    <textarea             
+                        name="mensagem"
+                        id="mensagem"
+                        rows="4"
+                        cols="30"
+                        required
+                    ></textarea>
+                    
+                
+                
+                <!-- 
+                    A tag <button> cria um botão clicavel. 
+                    O atributo "type" indica o tipo do botão, nesse caso o "subumit" indica o que o botão vai enviar o formulário.
+                -->
+                    <p id="resposta"></p>
+                <button type="submit">Enviar mensagem</button>
+                </form>
+            </section>
+            <!--
+               A tag <table> cria uma tabela para organizar dados em linhas e colunas
+               O atributo "border" é usado apenas para mostrar as bprdas de forma simples
+            -->
+            <section id="habilidades">
+                <table border="1">
+
+                    <!--
+                      A tag <caption> define o título ou legenda da tabela. Ela aparece logo acimae serve para descrever o conteúdo da tabela.
+                    -->
+                    <caption> Minhas Habilidades</caption>
+                    <!--
+                      A tag <thead> (table head) agrupa as linhas que foram o cabeçalho da tabela.
+                      Dentro dele, usamos <tr> (table row) para criar uma linha e <th> (table header)
+                      para definir as células do cabeçalho.
+                    -->
+                    <thead>
+                        <!--
+                          Cada <tr> cria uma linha na tabela
+                        -->
+                        <tr>
+                        <!--
+                          Cada <th> representa o titulo de uma coluna
+                        -->
+                            <th>Linguages</th>
+                            <th>Principais contéudos</th>
+                            <th>Nível de dificuldade</th>
+                        </tr>
+                    </thead>
+
+                    <!--
+                      A tag <tbody> 
+                    -->
+                    <tbody>
+                        <tr>
+                            <td>HTML</td>
+                            <td>Estrutura de páginas, tags, links, listas, formulários e tabela</td>
+                            <td>Fácil ⭐</td>
+                        </tr>
+                        <tr>
+                            <td>CSS</td>
+                            <td>Cores, fontes, layouts, resposividade e animações simples</td>
+                            <td>Médio ⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>Variáveis, funções, eventos, condicionais e manipulação do DOM</td>
+                            <td>Dificio ⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>C++</td>
+                            <td>Variáveis, estruturas de controle e funções</td>
+                            <td>Dificil ⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                    
+                </table>
+            </section>
+
+            <section id="redes">
+                <h2>Redes Sociais</h2>
+                <!--
+                 A tag <a> é uma tag de ancora que cria um link para outras páginas
+                 O "href" serve para acrecentar este link ao texto   -->
+                <p>
+                    Instagram: <a href="https://www.instagram.com/">@mangabeirvi</a>
+                </p>
+                <p>
+                    Linkedin: <a href="https://www.linkedin.com/">@victor-mangabeira</a>
+                </p>
+                <p>
+                    Github: <a href="https://github.com/">@VictorMangabeira</a>
+                </p>
+            </section>
+   
+        </main>
+        <!--rodapé-->
+        <footer>
+            <p>Site desenvolvido pela turma de IOT01</p>
+        </footer>
+        
+      </body>
+
+    <!--Conectando ao emailJS e tambem serve como o ligamento ao JS -->
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <!-- conectanto/importanto o codigo para torna a senhas secretas -->
+    <script src="env.js"></script>
+      <!-- Conectano o codigo JS ao html (Sempre conectar ao final do html) -->
+    <script src="script.js"></script>
+</html>
